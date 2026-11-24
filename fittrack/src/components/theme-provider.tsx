@@ -32,20 +32,25 @@ export function ThemeProvider({
 
   useEffect(() => {
     const root = window.document.documentElement
+    const media = window.matchMedia("(prefers-color-scheme: dark)")
 
-    root.classList.remove("light", "dark")
+    const apply = () => {
+      const resolved =
+        theme === "system" ? (media.matches ? "dark" : "light") : theme
 
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light"
+      root.classList.remove("light", "dark")
+      root.classList.add(resolved)
+      root.style.colorScheme = resolved
 
-      root.classList.add(systemTheme)
-      return
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", resolved === "dark" ? "#0c0a09" : "#ffffff")
     }
 
-    root.classList.add(theme)
+    apply()
+    media.addEventListener("change", apply)
+
+    return () => media.removeEventListener("change", apply)
   }, [theme])
 
   const value = {
