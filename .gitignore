@@ -6,3 +6,5 @@ Backend/*.db-wal
 uploads/
 seed/
 OFF.csv.gz
+/exercise_output/*
+!/exercise_output/exercises.json
